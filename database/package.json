@@ -1,0 +1,16 @@
+{
+  "name": "manufacturing-database",
+  "version": "1.0.0",
+  "description": "Database migrations and Prisma configuration for Manufacturing Management System",
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "devDependencies": {
+    "prisma": "^5.10.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.10.0"
+  }
+}
