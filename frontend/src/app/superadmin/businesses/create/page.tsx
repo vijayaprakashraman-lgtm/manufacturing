@@ -62,9 +62,7 @@ function CreateBusinessForm() {
       });
 
       setSuccess(true);
-      setTimeout(() => {
-        router.push('/superadmin/businesses');
-      }, 1500);
+      // Let the admin send credentials via WhatsApp or click to continue
     } catch (err: any) {
       setError(err.message || 'Failed to create business account.');
     } finally {
@@ -105,9 +103,36 @@ function CreateBusinessForm() {
         )}
 
         {success && (
-          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600" />
-            <span>Business account created successfully! Redirecting...</span>
+          <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="w-6 h-6 shrink-0 text-emerald-600" />
+              <div>
+                <h4 className="font-extrabold text-sm text-emerald-900">Business Account Provisioned Successfully!</h4>
+                <p className="text-xs text-emerald-700 mt-0.5">The tenant account for <strong className="text-emerald-900">{formData.name}</strong> is live and ready for use.</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              {formData.mobileNumber && (
+                <a
+                  href={`https://wa.me/91${formData.mobileNumber}?text=${encodeURIComponent(
+                    `Hello ${formData.contactPerson || 'Customer'},\n\nYour Villzone ERP business account for *${formData.name}* has been provisioned successfully!\n\nBusiness Code: ${formData.code}\nLogin URL: http://localhost:3000/login\nOwner Email: ${formData.ownerEmail || formData.email}\nInitial Password: ${formData.ownerPassword || '(Set by Admin)'}\n\nThank you for choosing Villzone ERP!`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Send Credentials via WhatsApp</span>
+                </a>
+              )}
+              <button
+                onClick={() => router.push('/superadmin/businesses')}
+                className="px-5 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-extrabold text-xs hover:bg-emerald-100 transition-colors"
+              >
+                Go to Business List &rarr;
+              </button>
+            </div>
           </div>
         )}
 

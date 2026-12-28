@@ -43,6 +43,7 @@ export default function RegistrationsPage() {
   }, []);
 
   const handleStatusUpdate = async (id: string, newStatus: string) => {
+    const targetReg = registrations.find(r => r._id === id);
     if (!confirm(`Are you sure you want to change the status to ${newStatus}?`)) return;
 
     try {
@@ -50,23 +51,21 @@ export default function RegistrationsPage() {
         method: 'PATCH',
         body: JSON.stringify({ status: newStatus }),
       });
-      fetchRegistrations();
 
-      // If approved, jump to create business form
-      if (newStatus === 'APPROVED') {
-        const approvedReg = registrations.find(r => r._id === id);
-        if (approvedReg) {
-          // Pass pre-filled data using URL params to the create business page
-          const params = new URLSearchParams({
-            name: approvedReg.companyName,
-            email: approvedReg.email,
-            contactPerson: approvedReg.contactPerson,
-            contactNumber: approvedReg.phone,
-            registeredAddress: approvedReg.registeredAddress || '',
-          });
-          router.push(`/superadmin/businesses/create?${params.toString()}`);
-        }
+      // If approved, jump to create business form with pre-filled parameters
+      if (newStatus === 'APPROVED' && targetReg) {
+        const params = new URLSearchParams({
+          name: targetReg.companyName,
+          email: targetReg.email,
+          contactPerson: targetReg.contactPerson,
+          contactNumber: targetReg.phone,
+          registeredAddress: targetReg.registeredAddress || '',
+        });
+        router.push(`/superadmin/businesses/create?${params.toString()}`);
+        return;
       }
+
+      fetchRegistrations();
     } catch (err: any) {
       alert(err.message || 'Failed to update status');
     }
@@ -185,31 +184,46 @@ export default function RegistrationsPage() {
                 )}
               </div>
 
-              <div className="p-4 bg-workspace border-t border-navy/5 flex gap-2">
-                {reg.status === 'PENDING' && (
-                  <button
-                    onClick={() => handleStatusUpdate(reg._id, 'CONTACTED')}
-                    className="flex-1 py-2 bg-glacier text-white text-xs font-bold rounded-lg hover:bg-glacier-dark transition-colors"
+              <div className="p-4 bg-workspace border-t border-navy/5 flex flex-col gap-2">
+                {reg.status === 'APPROVED' && (
+                  <a
+                    href={`https://wa.me/91${reg.phone}?text=${encodeURIComponent(
+                      `Hello ${reg.contactPerson},\n\nYour application for *${reg.companyName}* has been APPROVED! Your Villzone ERP business account has been provisioned.\n\nThank you for choosing Villzone ERP!`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2 bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                   >
-                    Mark Contacted
-                  </button>
+                    <Phone className="w-3.5 h-3.5" /> Notify via WhatsApp
+                  </a>
                 )}
-                {reg.status !== 'APPROVED' && reg.status !== 'REJECTED' && (
-                  <>
+
+                <div className="flex gap-2">
+                  {reg.status === 'PENDING' && (
                     <button
-                      onClick={() => handleStatusUpdate(reg._id, 'APPROVED')}
-                      className="flex-1 py-2 bg-emerald-500 text-white text-xs font-bold rounded-lg hover:bg-emerald-600 transition-colors flex items-center justify-center gap-1"
+                      onClick={() => handleStatusUpdate(reg._id, 'CONTACTED')}
+                      className="flex-1 py-2 bg-glacier text-white text-xs font-bold rounded-lg hover:bg-glacier-dark transition-colors"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                      Mark Contacted
                     </button>
-                    <button
-                      onClick={() => handleStatusUpdate(reg._id, 'REJECTED')}
-                      className="flex-1 py-2 bg-white border border-red-200 text-red-600 text-xs font-bold rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-1"
-                    >
-                      <XCircle className="w-3.5 h-3.5" /> Reject
-                    </button>
-                  </>
-                )}
+                  )}
+                  {reg.status !== 'APPROVED' && reg.status !== 'REJECTED' && (
+                    <>
+                      <button
+                        onClick={() => handleStatusUpdate(reg._id, 'APPROVED')}
+                        className="flex-1 py-2 bg-emerald-500 text-white text-xs font-bold rounded-lg hover:bg-emerald-600 transition-colors flex items-center justify-center gap-1"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                      </button>
+                      <button
+                        onClick={() => handleStatusUpdate(reg._id, 'REJECTED')}
+                        className="flex-1 py-2 bg-white border border-red-200 text-red-600 text-xs font-bold rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-1"
+                      >
+                        <XCircle className="w-3.5 h-3.5" /> Reject
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
           ))}
