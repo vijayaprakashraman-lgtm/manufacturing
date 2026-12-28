@@ -11,8 +11,20 @@ const app = express();
 
 // Security and utility middleware
 app.use(helmet());
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(cors({
-  origin: ['http://localhost:3000'],
+  origin: (origin, callback) => {
+    if (!origin || origin.startsWith('http://localhost') || origin.endsWith('.onrender.com') || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true);
+    }
+  },
   credentials: true,
 }));
 app.use(cookieParser());

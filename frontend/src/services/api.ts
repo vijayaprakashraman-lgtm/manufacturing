@@ -1,4 +1,8 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+export const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://manufacturing-backend-ogoh.onrender.com/api/v1'
+    : 'http://localhost:5000/api/v1');
 
 let refreshPromise: Promise<string | null> | null = null;
 
