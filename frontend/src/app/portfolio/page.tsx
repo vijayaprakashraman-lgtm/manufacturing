@@ -64,43 +64,12 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-workspace font-sans selection:bg-glacier selection:text-white overflow-x-hidden">
-      {/* Navbar */}
-      <nav className="fixed w-full bg-white/70 backdrop-blur-xl border-b border-navy/5 z-50 transition-all">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 bg-navy rounded-2xl flex items-center justify-center shadow-lg shadow-navy/20 relative overflow-hidden shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
-              <Factory className="w-5 h-5 text-lemon relative z-10" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-black text-navy leading-tight tracking-tight">Manufacturing Management</span>
-              <span className="text-[10px] font-extrabold text-glacier uppercase tracking-wider">by Villzone Software Solutions</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={openLogin}
-              className="hidden sm:inline-flex text-sm font-bold text-navy hover:text-glacier transition-colors px-4 py-2"
-            >
-              Sign In
-            </button>
-            <button
-              onClick={openRegister}
-              className="text-sm font-bold bg-navy text-white hover:bg-navy-light transition-all px-6 py-2.5 rounded-xl shadow-md hover:shadow-xl hover:shadow-navy/20 flex items-center gap-2"
-            >
-              Register <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </nav>
-
       {/* Auth Modals */}
       <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} onSwitchToRegister={openRegister} />
       <RegisterModal isOpen={showRegister} onClose={() => setShowRegister(false)} onSwitchToLogin={openLogin} />
 
       {/* Hero Section */}
-      <div className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden bg-workspace">
+      <div className="relative min-h-[90vh] flex items-center justify-center pt-16 pb-12 overflow-hidden bg-workspace">
         {/* Advanced 3D-like Background Orbs & Grid */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -110,10 +79,24 @@ export default function PortfolioPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1)] text-xs font-bold text-navy mb-10 transform hover:scale-105 transition-transform cursor-default">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
-            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 relative"></span>
-            Next-Generation Factory Management
+          {/* Centered Brand Title */}
+          <div className="inline-flex items-center gap-3.5 mb-8 p-2 pr-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div className="w-12 h-12 bg-navy rounded-xl flex items-center justify-center shadow-md shadow-navy/20 relative overflow-hidden shrink-0">
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
+              <Factory className="w-6 h-6 text-lemon relative z-10" />
+            </div>
+            <div className="flex flex-col text-left">
+              <span className="text-lg sm:text-xl font-black text-navy leading-tight tracking-tight">Manufacturing Management</span>
+              <span className="text-[10px] sm:text-[11px] font-extrabold text-glacier uppercase tracking-wider">by Villzone Software Solutions</span>
+            </div>
+          </div>
+
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1)] text-xs font-bold text-navy mb-8 transform hover:scale-105 transition-transform cursor-default">
+              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
+              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 relative"></span>
+              Next-Generation Factory Management
+            </div>
           </div>
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-navy tracking-tight mb-8 leading-[1.1] [text-wrap:balance]">
