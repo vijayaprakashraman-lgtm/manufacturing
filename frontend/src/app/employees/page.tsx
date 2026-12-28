@@ -287,11 +287,6 @@ export default function EmployeesPage() {
       setModalError(err.message || 'Failed to fetch edit history.');
     }
   };
-      setModalError(err.message || 'Failed to update employee details');
-    } finally {
-      setModalLoading(false);
-    }
-  };
 
   const openPasswordModal = (emp: Employee) => {
     setSelectedEmp(emp);

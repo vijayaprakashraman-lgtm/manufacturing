@@ -25,6 +25,7 @@ const reportsRouter = require('./reports.routes');
 const whatsappRouter = require('./whatsapp.routes');
 const documentsRouter = require('./documents.routes');
 const settingsRouter = require('./settings.routes');
+const registrationRouter = require('./registration.routes');
 
 const router = Router();
 
@@ -54,5 +55,6 @@ router.use('/reports', reportsRouter);
 router.use('/whatsapp', whatsappRouter);
 router.use('/documents', documentsRouter);
 router.use('/settings', settingsRouter);
+router.use('/registrations', registrationRouter);
 
 module.exports = router;

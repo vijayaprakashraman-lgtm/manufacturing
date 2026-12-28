@@ -75,6 +75,7 @@ export const navGroups: NavGroup[] = [
       { name: 'Business Accounts', href: '/superadmin/businesses', icon: Building2, roles: ['SUPER_ADMIN'] },
       { name: 'Create Business', href: '/superadmin/businesses/create', icon: PlusCircle, roles: ['SUPER_ADMIN'] },
       { name: 'System Audit Logs', href: '/superadmin/audit-logs', icon: History, roles: ['SUPER_ADMIN'] },
+      { name: 'Pending Requests', href: '/superadmin/registrations', icon: Shield, roles: ['SUPER_ADMIN'] },
     ],
   },
   {
@@ -167,6 +168,7 @@ const extraRoutePolicies: RoutePolicy[] = [
   { href: '/quality', roles: ['OWNER_ADMIN', 'BRANCH_MANAGER'] },
   { href: '/packaging', roles: ['OWNER_ADMIN', 'BRANCH_MANAGER'] },
   { href: '/notifications', roles: ['OWNER_ADMIN', 'BRANCH_MANAGER', 'PRODUCTION_WORKER', 'MARKETING_EMPLOYEE', 'INVENTORY_MANAGER'] },
+  { href: '/superadmin/registrations', roles: ['SUPER_ADMIN'] },
 ];
 
 const routePolicies: RoutePolicy[] = [

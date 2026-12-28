@@ -61,6 +61,21 @@ export default function SuperAdminDashboardPage() {
           <p className="text-white/80 text-xs sm:text-sm leading-relaxed font-medium">
             Centralized authority to create business accounts, assign and enforce branch limits, manage tenant lifecycle (Active, Inactive, Deactivated), and monitor global branch allocations.
           </p>
+          <Link
+            href="/superadmin/registrations"
+            className="p-4 sm:p-5 rounded-2xl border border-navy/15 hover:border-glacier hover:bg-glacier/5 transition-all flex items-center justify-between group col-span-1 sm:col-span-2 lg:col-span-1"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs sm:text-sm font-extrabold text-navy group-hover:text-glacier">Pending Requests</h4>
+                <p className="text-[11px] sm:text-xs text-navy/60 font-medium">Review & approve newly applied business forms.</p>
+              </div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-navy/40 group-hover:text-glacier shrink-0" />
+          </Link>
         </div>
       </div>
 
@@ -148,6 +163,21 @@ export default function SuperAdminDashboardPage() {
           </div>
           <h3 className="text-navy/60 text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate">Available Slots</h3>
           <p className="text-xl sm:text-2xl font-extrabold text-blue-700 mt-0.5 sm:mt-1">{stats?.totalAvailableBranchSlots || 0}</p>
+          <Link
+            href="/superadmin/registrations"
+            className="p-4 sm:p-5 rounded-2xl border border-navy/15 hover:border-glacier hover:bg-glacier/5 transition-all flex items-center justify-between group col-span-1 sm:col-span-2 lg:col-span-1"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs sm:text-sm font-extrabold text-navy group-hover:text-glacier">Pending Requests</h4>
+                <p className="text-[11px] sm:text-xs text-navy/60 font-medium">Review & approve newly applied business forms.</p>
+              </div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-navy/40 group-hover:text-glacier shrink-0" />
+          </Link>
         </div>
       </div>
 
@@ -214,6 +244,21 @@ export default function SuperAdminDashboardPage() {
               <div>
                 <h4 className="text-xs sm:text-sm font-extrabold text-navy group-hover:text-glacier">System Audit Logs</h4>
                 <p className="text-[11px] sm:text-xs text-navy/60 font-medium">Track administrative actions and security events.</p>
+              </div>
+            </div>
+            <ArrowUpRight className="w-5 h-5 text-navy/40 group-hover:text-glacier shrink-0" />
+          </Link>
+          <Link
+            href="/superadmin/registrations"
+            className="p-4 sm:p-5 rounded-2xl border border-navy/15 hover:border-glacier hover:bg-glacier/5 transition-all flex items-center justify-between group col-span-1 sm:col-span-2 lg:col-span-1"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs sm:text-sm font-extrabold text-navy group-hover:text-glacier">Pending Requests</h4>
+                <p className="text-[11px] sm:text-xs text-navy/60 font-medium">Review & approve newly applied business forms.</p>
               </div>
             </div>
             <ArrowUpRight className="w-5 h-5 text-navy/40 group-hover:text-glacier shrink-0" />

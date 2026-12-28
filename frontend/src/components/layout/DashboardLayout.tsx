@@ -82,8 +82,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     const token = getStoredToken();
     const user = getStoredUser();
 
+    const isPublicPage = pathname === '/login' || pathname === '/portfolio' || pathname === '/register';
+
     if (!token) {
-      if (pathname !== '/login') router.replace('/login');
+      if (!isPublicPage) router.replace('/portfolio');
       else setAuthChecked(true);
       return;
     }
@@ -97,7 +99,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
     const home = getRoleDashboardHref(user.role) as string;
 
-    if (pathname === '/login') {
+    if (isPublicPage) {
       router.replace(home);
       return;
     }
@@ -189,7 +191,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     );
   }
 
-  if (pathname === '/login') {
+  if (pathname === '/login' || pathname === '/portfolio' || pathname === '/register') {
     return <>{children}</>;
   }
 

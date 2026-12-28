@@ -17,22 +17,32 @@ import {
   PlusCircle,
   Lock
 } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 import { apiRequest } from '@/services/api';
 
 export default function CreateBusinessPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-center text-xs text-navy/40 font-medium">Loading form...</div>}>
+      <CreateBusinessForm />
+    </React.Suspense>
+  );
+}
+
+function CreateBusinessForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [formData, setFormData] = useState({
-    name: '',
+    name: searchParams.get('name') || '',
     code: '',
-    email: '',
-    mobileNumber: '',
-    contactPerson: '',
-    registeredAddress: '',
+    email: searchParams.get('email') || '',
+    mobileNumber: searchParams.get('contactNumber') || '',
+    contactPerson: searchParams.get('contactPerson') || '',
+    registeredAddress: searchParams.get('registeredAddress') || '',
     branchLimit: 1,
     status: 'ACTIVE',
-    ownerEmail: '',
-    ownerFullName: '',
+    ownerEmail: searchParams.get('email') || '',
+    ownerFullName: searchParams.get('contactPerson') || '',
     ownerPassword: '',
   });
 

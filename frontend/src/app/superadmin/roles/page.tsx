@@ -27,6 +27,7 @@ interface RoleConfig {
   maxLoginLimit: number;
   description?: string;
   isSystemRole: boolean;
+  isActive?: boolean;
   activeUserCount?: number;
 }
 
