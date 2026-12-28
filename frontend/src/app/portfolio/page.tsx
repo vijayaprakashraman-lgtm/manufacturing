@@ -67,18 +67,15 @@ export default function PortfolioPage() {
       {/* Navbar */}
       <nav className="fixed w-full bg-white/70 backdrop-blur-xl border-b border-navy/5 z-50 transition-all">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-12 h-12 bg-navy rounded-2xl flex items-center justify-center shadow-lg shadow-navy/20 group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 bg-navy rounded-2xl flex items-center justify-center shadow-lg shadow-navy/20 relative overflow-hidden shrink-0">
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
-              <Factory className="w-6 h-6 text-lemon relative z-10" />
+              <Factory className="w-5 h-5 text-lemon relative z-10" />
             </div>
-            <span className="text-2xl font-black text-navy tracking-tight">Villzone<span className="text-glacier">ERP</span></span>
-          </div>
-
-          {/* Main Nav Links (Hidden on mobile) */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm font-bold text-navy/60 hover:text-navy transition-colors">Features</a>
-            <a href="#control" className="text-sm font-bold text-navy/60 hover:text-navy transition-colors">Platform</a>
+            <div className="flex flex-col">
+              <span className="text-lg font-black text-navy leading-tight tracking-tight">Manufacturing Management</span>
+              <span className="text-[10px] font-extrabold text-glacier uppercase tracking-wider">by Villzone Software Solutions</span>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">
