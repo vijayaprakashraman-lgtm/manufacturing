@@ -1,14 +1,33 @@
-let rawUrl =
-  process.env.NEXT_PUBLIC_API_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'https://manufacturing-backend-ogoh.onrender.com/api/v1'
-    : 'http://localhost:5000/api/v1');
+export function getApiBaseUrl(): string {
+  // 1. If explicit environment variable is set (e.g. set in Render dashboard)
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    let url = process.env.NEXT_PUBLIC_API_URL;
+    if (!url.includes('/api/v1')) {
+      url = url.replace(/\/+$/, '') + '/api/v1';
+    }
+    return url;
+  }
 
-if (rawUrl && !rawUrl.includes('/api/v1')) {
-  rawUrl = rawUrl.replace(/\/+$/, '') + '/api/v1';
+  // 2. Browser runtime detection: if opened on localhost/127.0.0.1 -> connect to localhost:5000 backend
+  if (typeof window !== 'undefined') {
+    const isLocalhost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    if (isLocalhost) {
+      return 'http://localhost:5000/api/v1';
+    } else {
+      return 'https://manufacturing-backend-ogoh.onrender.com/api/v1';
+    }
+  }
+
+  // 3. Build-time / SSR fallback
+  return process.env.NODE_ENV === 'production'
+    ? 'https://manufacturing-backend-ogoh.onrender.com/api/v1'
+    : 'http://localhost:5000/api/v1';
 }
 
-export const API_BASE_URL = rawUrl;
+export const API_BASE_URL = getApiBaseUrl();
 
 let refreshPromise: Promise<string | null> | null = null;
 
@@ -24,7 +43,8 @@ function refreshAccessToken(): Promise<string | null> {
         const refreshToken =
           typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : null;
 
-        const response = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
+        const baseUrl = getApiBaseUrl();
+        const response = await fetch(`${baseUrl}/auth/refresh-token`, {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
@@ -66,7 +86,8 @@ export async function apiRequest(
   options: RequestInit = {},
   isRetry = false
 ): Promise<any> {
-  const url = `${API_BASE_URL}${endpoint}`;
+  const baseUrl = getApiBaseUrl();
+  const url = `${baseUrl}${endpoint}`;
 
   const defaultHeaders: Record<string, string> = {
     'Content-Type': 'application/json',
