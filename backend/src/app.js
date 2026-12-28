@@ -32,6 +32,14 @@ app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
+// Auto-redirect requests missing /api/v1 prefix (e.g. /auth/login -> /api/v1/auth/login)
+app.use((req, res, next) => {
+  if (!req.url.startsWith('/api/v1') && req.url !== '/' && !req.url.startsWith('/health')) {
+    req.url = '/api/v1' + req.url;
+  }
+  next();
+});
+
 // API Versioning root
 app.use('/api/v1', apiV1Router);
 
