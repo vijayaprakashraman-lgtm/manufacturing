@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { GitBranch, Plus, Search, Building2, CheckCircle2, XCircle, MapPin, Phone, Mail, X, AlertCircle, Pencil, Users, Eye } from 'lucide-react';
 import { apiRequest } from '@/services/api';
+import { generateDefaultCode, formatCodeInput } from '@/utils/codeGenerator';
 
 interface Branch {
   id: string;
@@ -52,6 +53,7 @@ export default function BranchesPage() {
     isActive: true,
   });
 
+  const [createCodeTouched, setCreateCodeTouched] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     code: '',
@@ -590,18 +592,28 @@ export default function BranchesPage() {
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => {
+                      const newName = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        name: newName,
+                        code: createCodeTouched ? prev.code : generateDefaultCode(newName, 'BR'),
+                      }));
+                    }}
                     placeholder="Branch East"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Branch Code</label>
+                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Branch Code (Auto-Generated)</label>
                   <input
                     type="text"
                     required
                     value={formData.code}
-                    onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+                    onChange={(e) => {
+                      setCreateCodeTouched(true);
+                      setFormData({ ...formData, code: formatCodeInput(e.target.value) });
+                    }}
                     placeholder="BR-EAST-01"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Tag, Plus, Search, CheckCircle2, XCircle, X, AlertCircle } from 'lucide-react';
 import { apiRequest } from '@/services/api';
+import { generateDefaultCode, formatCodeInput } from '@/utils/codeGenerator';
 
 interface Category {
   id: string;
@@ -25,6 +26,7 @@ export const ProductCategoriesModal: React.FC<ProductCategoriesModalProps> = ({ 
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
+  const [codeTouched, setCodeTouched] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     code: '',
@@ -86,6 +88,8 @@ export const ProductCategoriesModal: React.FC<ProductCategoriesModalProps> = ({ 
           <button
             onClick={() => {
               setErrorMsg('');
+              setCodeTouched(false);
+              setFormData({ name: '', code: '', description: '' });
               setIsModalOpen(true);
             }}
             className="flex items-center gap-2 px-5 py-3 bg-lemon hover:bg-lemon-hover text-navy font-extrabold text-xs rounded-xl shadow-lg transition-all border border-lemon/60"
@@ -182,18 +186,28 @@ export const ProductCategoriesModal: React.FC<ProductCategoriesModalProps> = ({ 
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => {
+                      const newName = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        name: newName,
+                        code: codeTouched ? prev.code : generateDefaultCode(newName, 'CAT'),
+                      }));
+                    }}
                     placeholder="Liquid Chemicals"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Category Code</label>
+                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Category Code (Auto-Generated)</label>
                   <input
                     type="text"
                     required
                     value={formData.code}
-                    onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+                    onChange={(e) => {
+                      setCodeTouched(true);
+                      setFormData({ ...formData, code: formatCodeInput(e.target.value) });
+                    }}
                     placeholder="CAT-LIQ-01"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />

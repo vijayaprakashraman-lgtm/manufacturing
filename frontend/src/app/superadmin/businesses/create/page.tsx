@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { apiRequest } from '@/services/api';
+import { generateDefaultCode, formatCodeInput } from '@/utils/codeGenerator';
 
 export default function CreateBusinessPage() {
   return (
@@ -32,9 +33,13 @@ function CreateBusinessForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  const initialName = searchParams.get('name') || '';
+  const initialCode = searchParams.get('code') || generateDefaultCode(initialName);
+  const [codeTouched, setCodeTouched] = useState(Boolean(searchParams.get('code')));
+
   const [formData, setFormData] = useState({
-    name: searchParams.get('name') || '',
-    code: '',
+    name: initialName,
+    code: initialCode,
     email: searchParams.get('email') || '',
     mobileNumber: searchParams.get('contactNumber') || '',
     contactPerson: searchParams.get('contactPerson') || '',
@@ -152,7 +157,14 @@ function CreateBusinessForm() {
                   type="text"
                   required
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => {
+                    const newName = e.target.value;
+                    setFormData((prev) => ({
+                      ...prev,
+                      name: newName,
+                      code: codeTouched ? prev.code : generateDefaultCode(newName),
+                    }));
+                  }}
                   placeholder="e.g. ABC Manufacturing Pvt Ltd"
                   className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 bg-workspace border border-navy/15 rounded-xl text-xs sm:text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30 focus:border-glacier"
                 />
@@ -160,13 +172,16 @@ function CreateBusinessForm() {
 
               <div>
                 <label className="block text-xs font-bold text-navy mb-1.5">
-                  Business Code (Unique) <span className="text-red-500">*</span>
+                  Business Code (Auto-Generated / Customizable) <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={formData.code}
-                  onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
+                  onChange={(e) => {
+                    setCodeTouched(true);
+                    setFormData({ ...formData, code: formatCodeInput(e.target.value) });
+                  }}
                   placeholder="e.g. ABC-MFG"
                   className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 bg-workspace border border-navy/15 rounded-xl text-xs sm:text-sm font-bold font-mono text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30 focus:border-glacier uppercase"
                 />

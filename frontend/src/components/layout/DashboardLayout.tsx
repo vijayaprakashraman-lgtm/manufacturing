@@ -8,6 +8,7 @@ import { Breadcrumb } from './Breadcrumb';
 import { CategorySubNav } from './CategorySubNav';
 import { getRoleDashboardHref, isKnownRole, isRouteAllowedForRole } from '@/lib/navigation';
 import { apiRequest } from '@/services/api';
+import { Factory, Sparkles } from 'lucide-react';
 import {
   clearStoredSession,
   getStoredToken,
@@ -114,78 +115,43 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
   if (!mounted || !authChecked) {
     return (
-      <div
-        style={{
-          backgroundColor: '#0C1B48',
-          minHeight: '100vh',
-          width: '100vw',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#ffffff',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          zIndex: 99999,
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            borderRadius: '28px',
-            padding: '40px 48px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          }}
-        >
-          <h1
-            style={{
-              fontSize: '22px',
-              fontWeight: 900,
-              letterSpacing: '-0.5px',
-              color: '#ffffff',
-              margin: '0 0 6px 0',
-            }}
-          >
-            Villzone ERP
-          </h1>
-          <p
-            style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '1px',
-              textTransform: 'uppercase',
-              color: '#F2EA1E',
-              margin: '0 0 20px 0',
-            }}
-          >
-            Super Admin & Business Control Center
-          </p>
-          <div
-            style={{
-              width: '180px',
-              height: '4px',
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              borderRadius: '999px',
-              overflow: 'hidden',
-            }}
-          >
-            <div
-              style={{
-                width: '60%',
-                height: '100%',
-                background: 'linear-gradient(90deg, #62A7EA, #F2EA1E)',
-                borderRadius: '999px',
-              }}
-            ></div>
+      <div className="fixed inset-0 z-[99999] bg-navy flex flex-col items-center justify-center overflow-hidden font-sans select-none">
+        {/* Ambient 3D Glowing Orbs */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-glacier/20 rounded-full blur-[140px] pointer-events-none animate-pulse"></div>
+        <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-lemon/15 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+
+        {/* 3D Glass Card */}
+        <div className="relative z-10 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[2.5rem] p-10 sm:p-12 flex flex-col items-center shadow-[0_30px_70px_rgba(0,0,0,0.5)] transform hover:scale-[1.02] transition-transform duration-500 max-w-sm w-full mx-4">
+
+          {/* Animated 3D Ring Logo */}
+          <div className="relative w-20 h-20 flex items-center justify-center mb-8">
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-glacier via-lemon to-glacier opacity-70 blur-md animate-spin" style={{ animationDuration: '6s' }}></div>
+            <div className="relative w-16 h-16 rounded-2xl bg-navy border border-white/20 flex items-center justify-center shadow-xl">
+              <Factory className="w-8 h-8 text-lemon animate-bounce" style={{ animationDuration: '2s' }} />
+            </div>
+            <div className="absolute -inset-2 rounded-3xl border border-white/10 animate-ping opacity-20 pointer-events-none"></div>
           </div>
+
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight text-center mb-1">
+            Villzone<span className="text-glacier">ERP</span>
+          </h1>
+
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-lemon mb-8 shadow-inner">
+            <Sparkles className="w-3 h-3 text-lemon animate-spin" style={{ animationDuration: '4s' }} />
+            <span>Control Center</span>
+          </div>
+
+          {/* Animated 3D Shimmer Progress Bar */}
+          <div className="w-full h-2 bg-navy-dark/60 rounded-full overflow-hidden border border-white/10 relative p-0.5 shadow-inner">
+            <div className="h-full bg-gradient-to-r from-glacier via-lemon to-glacier rounded-full w-full relative overflow-hidden">
+              <div className="absolute inset-0 bg-white/40 animate-[shimmer_1.5s_infinite] -translate-x-full"></div>
+            </div>
+          </div>
+
+          <p className="text-[11px] font-bold text-white/50 tracking-wider uppercase mt-4 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Initializing System Session...
+          </p>
         </div>
       </div>
     );

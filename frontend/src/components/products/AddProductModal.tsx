@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Package, Save, AlertCircle, Plus, X } from 'lucide-react';
 import { apiRequest } from '@/services/api';
 import { getStoredUser } from '@/services/session';
+import { generateDefaultCode, formatCodeInput } from '@/utils/codeGenerator';
 
 interface AddProductModalProps {
   onClose: () => void;
@@ -22,6 +23,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ onClose, onSuc
   const [categoryDraft, setCategoryDraft] = useState({ name: '', code: '', codeEdited: false });
   const [categorySaving, setCategorySaving] = useState(false);
   const [categoryError, setCategoryError] = useState('');
+  const [skuTouched, setSkuTouched] = useState(false);
 
   // Inline unit creation
   const [isUnitCreatorOpen, setIsUnitCreatorOpen] = useState(false);
@@ -191,18 +193,28 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ onClose, onSuc
                 type="text"
                 required
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) => {
+                  const newName = e.target.value;
+                  setFormData((prev) => ({
+                    ...prev,
+                    name: newName,
+                    sku: skuTouched ? prev.sku : generateDefaultCode(newName, 'PRD'),
+                  }));
+                }}
                 placeholder="Herbal Bath Soap 100g"
                 className="w-full px-4 py-3 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
               />
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-2">Product SKU / Code</label>
+              <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-2">Product SKU / Code (Auto-Generated)</label>
               <input
                 type="text"
                 required
                 value={formData.sku}
-                onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
+                onChange={(e) => {
+                  setSkuTouched(true);
+                  setFormData({ ...formData, sku: formatCodeInput(e.target.value) });
+                }}
                 placeholder="SOAP-HERB-100"
                 className="w-full px-4 py-3 bg-workspace border border-navy/15 rounded-xl text-xs font-mono font-bold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
               />

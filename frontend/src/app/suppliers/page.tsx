@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Truck, Plus, Search, Phone, Mail, MapPin, CheckCircle2, X, AlertCircle } from 'lucide-react';
 import { apiRequest } from '@/services/api';
+import { generateDefaultCode, formatCodeInput } from '@/utils/codeGenerator';
 
 interface Supplier {
   id: string;
@@ -23,6 +24,7 @@ export default function SuppliersPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [codeTouched, setCodeTouched] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -105,6 +107,8 @@ export default function SuppliersPage() {
         <button
           onClick={() => {
             setErrorMsg('');
+            setCodeTouched(false);
+            setFormData({ name: '', code: '', contactPerson: '', mobileNumber: '', email: '', address: '', city: '', state: '', postalCode: '', country: '', gstin: '', paymentTerms: 'NET 30' });
             setIsModalOpen(true);
           }}
           className="flex items-center gap-1.5 px-3.5 py-2 bg-lemon hover:bg-lemon-hover text-navy font-extrabold text-xs rounded-xl shadow-md transition-all border border-lemon/60 whitespace-nowrap shrink-0"
@@ -207,18 +211,28 @@ export default function SuppliersPage() {
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => {
+                      const newName = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        name: newName,
+                        code: codeTouched ? prev.code : generateDefaultCode(newName, 'SUP'),
+                      }));
+                    }}
                     placeholder="Apex Chemicals Corp"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Supplier Code</label>
+                  <label className="block text-xs font-extrabold text-navy uppercase tracking-wider mb-1.5">Supplier Code (Auto-Generated)</label>
                   <input
                     type="text"
                     required
                     value={formData.code}
-                    onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+                    onChange={(e) => {
+                      setCodeTouched(true);
+                      setFormData({ ...formData, code: formatCodeInput(e.target.value) });
+                    }}
                     placeholder="SUP-APEX-01"
                     className="w-full px-4 py-2.5 bg-workspace border border-navy/15 rounded-xl text-xs font-mono font-bold text-navy focus:outline-none focus:ring-2 focus:ring-glacier/30"
                   />

@@ -17,59 +17,153 @@ import {
   ArrowRight,
   Search,
   Bell,
-  LayoutDashboard
+  LayoutDashboard,
+  Phone,
+  Mail
 } from 'lucide-react';
 import { LoginModal } from '@/components/auth/LoginModal';
 import { RegisterModal } from '@/components/auth/RegisterModal';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export default function PortfolioPage() {
   const [showLogin, setShowLogin] = React.useState(false);
   const [showRegister, setShowRegister] = React.useState(false);
+  const [activeSection, setActiveSection] = React.useState('home');
 
   const openLogin = () => { setShowRegister(false); setShowLogin(true); };
   const openRegister = () => { setShowLogin(false); setShowRegister(true); };
 
+  React.useEffect(() => {
+    const sections = ['home', 'about', 'features', 'qa', 'contact'];
+    const sectionElements = sections.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+        rootMargin: '-80px 0px -40% 0px',
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      sectionElements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
   const features = [
     {
-      title: 'Centralized Manufacturing',
-      description: 'Streamline your central factory operations and track production batches in real-time across the entire network.',
+      title: 'Centralized Manufacturing Hub',
+      description: 'Full lifecycle batch queue control (Planning → Execution → QA Inspection → Completion) across central plants and branch facilities.',
+      bullets: ['Batch Stage Flow', 'Real-Time Execution Queue', 'Central Plant Oversight'],
       icon: <Factory className="w-6 h-6 text-navy" />
     },
     {
-      title: 'Multi-Branch Management',
-      description: 'Manage multiple branches effortlessly. Monitor inventory, sales, and localized production from a single dashboard.',
+      title: 'Multi-Branch Tenant Architecture',
+      description: 'Manage unlimited branch locations with allocated quota limits, manager permission controls, and localized stock tracking.',
+      bullets: ['Branch Allocation Quotas', 'Manager Command Hub', 'Location-based Permissions'],
       icon: <MapPin className="w-6 h-6 text-navy" />
     },
     {
-      title: 'Global Inventory Control',
-      description: 'Seamless inter-branch stock transfers and robust tracking of raw materials and finished goods.',
+      title: 'Global Inventory & Inter-Branch Transfers',
+      description: 'Seamless dispatch and receipt logic for transferring raw materials and finished goods between central and branch warehouses.',
+      bullets: ['Inter-Branch Stock Transfers', 'Automated Stock Ledger', 'Goods Receipt Verification'],
       icon: <Boxes className="w-6 h-6 text-navy" />
     },
     {
-      title: 'Role-Based Access',
-      description: 'Granular control for owners, managers, factory workers, and marketing teams with specialized command hubs.',
+      title: 'Granular Role-Based Security (RBAC)',
+      description: 'Hierarchical access architecture protecting data across 5 user tiers: Super Admin, Owner, Manager, Worker, and Marketing.',
+      bullets: ['5-Tier Access Hierarchy', 'Staff Permission Enforcement', 'HTTP-Only Token Protection'],
       icon: <Users className="w-6 h-6 text-navy" />
     },
     {
-      title: 'Advanced Quality Assurance',
-      description: 'Track quality inspections and non-conformances rigorously to maintain high production standards.',
+      title: 'Automated Quality Assurance & NCR',
+      description: 'Comprehensive inspection checklists and Non-Conformance Report (NCR) workflows to isolate defects and enforce standards.',
+      bullets: ['Batch QA Pass/Fail Gates', 'Non-Conformance Logging', 'Quarantine Isolation'],
       icon: <ShieldCheck className="w-6 h-6 text-navy" />
     },
     {
-      title: 'Consolidated Reporting',
-      description: 'Get deep insights with aggregated sales, revenue, and production metric reports for all locations.',
+      title: 'Consolidated Financials & Reporting',
+      description: 'Aggregated analytics for multi-branch revenue, sales invoices, payment ledgers, and live production output trends.',
+      bullets: ['Multi-Branch Sales Reports', 'Invoice & Payment Ledger', 'Live Executive Dashboard'],
       icon: <TrendingUp className="w-6 h-6 text-navy" />
     }
   ];
 
   return (
     <div className="min-h-screen bg-workspace font-sans selection:bg-glacier selection:text-white overflow-x-hidden">
+      {/* Top Navigation Bar (Hidden on Mobile) */}
+      <nav className="hidden md:block fixed w-full bg-white/80 backdrop-blur-xl border-b border-navy/5 z-50 transition-all shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          {/* Brand Logo & Name */}
+          <a href="#home" className="flex items-center gap-3 group cursor-pointer">
+            <div className="w-10 h-10 bg-navy rounded-xl flex items-center justify-center shadow-md shadow-navy/20 group-hover:scale-105 transition-transform duration-300 relative overflow-hidden shrink-0">
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
+              <Factory className="w-5 h-5 text-lemon relative z-10" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-base font-black text-navy leading-tight tracking-tight">Manufacturing Management</span>
+              <span className="text-[9px] font-extrabold text-glacier uppercase tracking-wider">by Villzone Software Solutions</span>
+            </div>
+          </a>
+
+          {/* Navigation Links with Scrollspy Active Highlight */}
+          <div className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-workspace/80 border border-navy/5 shadow-inner">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'about', label: 'About' },
+              { id: 'features', label: 'Features' },
+              { id: 'qa', label: 'QA Hub' },
+              { id: 'contact', label: 'Contact' },
+            ].map((nav) => {
+              const isActive = activeSection === nav.id;
+              return (
+                <a
+                  key={nav.id}
+                  href={`#${nav.id}`}
+                  className={`text-xs font-black px-4 py-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'bg-navy text-white shadow-md shadow-navy/20 scale-105'
+                      : 'text-navy/60 hover:text-navy hover:bg-white/60'
+                  }`}
+                >
+                  {nav.label}
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Auth Action Buttons */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={openLogin}
+              className="hidden sm:inline-flex text-sm font-bold text-navy hover:text-glacier transition-colors px-4 py-2"
+            >
+              Sign In
+            </button>
+            <button
+              onClick={openRegister}
+              className="text-sm font-bold bg-navy text-white hover:bg-navy-light transition-all px-5 py-2.5 rounded-xl shadow-md hover:shadow-xl hover:shadow-navy/20 flex items-center gap-2 text-xs sm:text-sm"
+            >
+              Register <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </nav>
+
       {/* Auth Modals */}
       <LoginModal isOpen={showLogin} onClose={() => setShowLogin(false)} onSwitchToRegister={openRegister} />
       <RegisterModal isOpen={showRegister} onClose={() => setShowRegister(false)} onSwitchToLogin={openLogin} />
 
-      {/* Hero Section */}
-      <div className="relative min-h-[90vh] flex items-center justify-center pt-16 pb-12 overflow-hidden bg-workspace">
+      {/* 1. Hero Section */}
+      <div id="home" className="relative min-h-[90vh] flex items-center justify-center pt-12 md:pt-28 pb-12 overflow-hidden bg-workspace">
         {/* Advanced 3D-like Background Orbs & Grid */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -79,208 +173,59 @@ export default function PortfolioPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          {/* Centered Brand Title */}
-          <div className="inline-flex items-center gap-3.5 mb-8 p-2 pr-6 rounded-2xl bg-white/80 backdrop-blur-md border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-            <div className="w-12 h-12 bg-navy rounded-xl flex items-center justify-center shadow-md shadow-navy/20 relative overflow-hidden shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
-              <Factory className="w-6 h-6 text-lemon relative z-10" />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-lg sm:text-xl font-black text-navy leading-tight tracking-tight">Manufacturing Management</span>
-              <span className="text-[10px] sm:text-[11px] font-extrabold text-glacier uppercase tracking-wider">by Villzone Software Solutions</span>
-            </div>
-          </div>
-
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1)] text-xs font-bold text-navy mb-8 transform hover:scale-105 transition-transform cursor-default">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 relative"></span>
-              Next-Generation Factory Management
-            </div>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-navy tracking-tight mb-8 leading-[1.1] [text-wrap:balance]">
-            The Ultimate ERP for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-br from-navy via-glacier to-glacier-dark filter drop-shadow-sm">
-              Multi-Branch Factories
-            </span>
-          </h1>
-
-          <p className="text-lg md:text-xl text-navy/70 font-semibold max-w-3xl mx-auto mb-12 leading-relaxed [text-wrap:balance]">
-            Centralize production, orchestrate stock across global branches, and empower your workforce with role-specific command hubs. Built for speed, scale, and total control.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-            <button
-              onClick={openRegister}
-              className="w-full sm:w-auto px-8 py-4 bg-navy hover:bg-navy-light text-white rounded-full font-bold text-base transition-all shadow-[0_8px_30px_rgb(12,27,72,0.2)] hover:shadow-[0_8px_30px_rgb(12,27,72,0.3)] flex items-center justify-center gap-3 hover:-translate-y-1"
-            >
-              Request Access <ArrowRight className="w-5 h-5" />
-            </button>
-            <button
-              onClick={openLogin}
-              className="w-full sm:w-auto px-8 py-4 bg-white/80 backdrop-blur-md border border-navy/10 hover:border-glacier hover:bg-glacier/5 text-navy rounded-full font-bold text-base transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md"
-            >
-              Sign In to Dashboard
-            </button>
-          </div>
-
-          {/* 3D Dashboard Preview Mockup */}
-          <div className="mt-24 relative mx-auto w-full max-w-5xl perspective-1000">
-            <div className="absolute inset-0 bg-gradient-to-t from-workspace via-transparent to-transparent z-20 bottom-0 h-1/3"></div>
-            <div className="rounded-t-2xl sm:rounded-t-3xl border-t border-x border-white/40 shadow-2xl bg-white/50 backdrop-blur-xl p-2 sm:p-4 transform rotateX-[15deg] origin-bottom hover:rotate-0 transition-transform duration-700 ease-out">
-              <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-navy/10 bg-workspace shadow-inner flex flex-col h-[300px] sm:h-[500px]">
-                {/* Mockup Header */}
-                <div className="h-12 border-b border-navy/5 bg-white flex items-center px-4 justify-between shrink-0">
-                  <div className="flex gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                    <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-                    <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
-                  </div>
-                  <div className="w-1/3 h-7 bg-workspace rounded-lg border border-navy/5 flex items-center px-3 text-[10px] text-navy/40 font-medium">
-                    <Search className="w-3 h-3 mr-2" /> Search operations...
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-workspace flex items-center justify-center"><Bell className="w-3 h-3 text-navy/50" /></div>
-                    <div className="w-8 h-8 rounded-full bg-glacier text-white flex items-center justify-center text-xs font-bold shadow-sm">SA</div>
-                  </div>
+          {/* Unified Sleek Hero Brand Header */}
+          <ScrollReveal direction="down" delay={100}>
+            <div className="inline-flex items-center gap-4 mb-10 p-2.5 pr-6 rounded-3xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_10px_35px_rgba(12,27,72,0.06)] hover:shadow-[0_15px_40px_rgba(12,27,72,0.1)] transition-all duration-300 transform hover:-translate-y-0.5 cursor-default">
+              <div className="w-12 h-12 bg-navy rounded-2xl flex items-center justify-center shadow-lg shadow-navy/20 relative overflow-hidden shrink-0">
+                <div className="absolute inset-0 bg-gradient-to-tr from-lemon/20 via-transparent to-glacier/20"></div>
+                <Factory className="w-6 h-6 text-lemon relative z-10" />
+              </div>
+              <div className="flex flex-col text-left justify-center">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl sm:text-2xl font-black text-navy leading-none tracking-tight">Manufacturing Management</span>
+                  <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 </div>
-                {/* Mockup Body */}
-                <div className="flex-1 p-6 flex gap-6 overflow-hidden bg-workspace">
-                  {/* Sidebar */}
-                  <div className="w-48 hidden sm:flex flex-col gap-2 shrink-0">
-                    <div className="w-full py-2 px-3 bg-white rounded-lg border border-navy/5 flex items-center gap-2 text-navy font-bold text-xs shadow-sm">
-                       <LayoutDashboard className="w-4 h-4 text-glacier" /> Dashboard
-                    </div>
-                    <div className="w-full py-2 px-3 rounded-lg flex items-center gap-2 text-navy/60 font-semibold text-xs hover:bg-white/50">
-                       <Factory className="w-4 h-4" /> Production
-                    </div>
-                    <div className="w-full py-2 px-3 rounded-lg flex items-center gap-2 text-navy/60 font-semibold text-xs hover:bg-white/50">
-                       <Users className="w-4 h-4" /> Employees
-                    </div>
-                    <div className="w-full py-2 px-3 rounded-lg flex items-center gap-2 text-navy/60 font-semibold text-xs hover:bg-white/50 mt-auto">
-                       <Settings className="w-4 h-4" /> Settings
-                    </div>
-                  </div>
-                  {/* Content */}
-                  <div className="flex-1 flex flex-col gap-6">
-                    <div className="flex justify-between items-center shrink-0">
-                      <div>
-                        <h3 className="text-navy font-black text-lg leading-none">Global Overview</h3>
-                        <p className="text-navy/50 text-[10px] font-bold mt-1 uppercase tracking-wider">Real-time Metrics</p>
-                      </div>
-                      <div className="px-3 py-1 bg-white border border-navy/10 rounded-md text-[10px] font-bold text-navy shadow-sm">
-                        Export Report
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4 shrink-0">
-                      <div className="flex-1 h-32 bg-white rounded-xl shadow-sm border border-navy/5 flex flex-col p-4 justify-between relative overflow-hidden">
-                         <div className="flex justify-between items-start">
-                           <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center border border-emerald-100">
-                             <Factory className="w-4 h-4 text-emerald-600" />
-                           </div>
-                           <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">+12%</span>
-                         </div>
-                         <div>
-                           <p className="text-[10px] font-bold text-navy/40 uppercase tracking-wider">Active Batches</p>
-                           <p className="text-2xl font-black text-navy">142</p>
-                         </div>
-                      </div>
-                      <div className="flex-1 h-32 bg-white rounded-xl shadow-sm border border-navy/5 flex flex-col p-4 justify-between relative overflow-hidden">
-                         <div className="flex justify-between items-start">
-                           <div className="w-8 h-8 rounded-lg bg-glacier/10 flex items-center justify-center border border-glacier/20">
-                             <MapPin className="w-4 h-4 text-glacier" />
-                           </div>
-                           <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">+3</span>
-                         </div>
-                         <div>
-                           <p className="text-[10px] font-bold text-navy/40 uppercase tracking-wider">Total Branches</p>
-                           <p className="text-2xl font-black text-navy">24</p>
-                         </div>
-                      </div>
-                      <div className="flex-1 h-32 bg-white rounded-xl shadow-sm border border-navy/5 flex flex-col p-4 justify-between relative overflow-hidden">
-                         <div className="flex justify-between items-start">
-                           <div className="w-8 h-8 rounded-lg bg-lemon/20 flex items-center justify-center border border-lemon/40">
-                             <TrendingUp className="w-4 h-4 text-navy" />
-                           </div>
-                           <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">+18%</span>
-                         </div>
-                         <div>
-                           <p className="text-[10px] font-bold text-navy/40 uppercase tracking-wider">Revenue (MTD)</p>
-                           <p className="text-2xl font-black text-navy">₹4.2M</p>
-                         </div>
-                      </div>
-                    </div>
-                    {/* The Grid Box (Fixed visibility) */}
-                    <div className="flex-1 bg-white rounded-xl shadow-sm border border-navy/5 p-4 relative overflow-hidden min-h-[150px] flex flex-col">
-                      <div className="flex justify-between items-center mb-4 relative z-10">
-                        <p className="text-[11px] font-extrabold text-navy uppercase tracking-wider">Production Output (7 Days)</p>
-                        <div className="flex gap-2">
-                          <span className="w-2 h-2 rounded-full bg-glacier"></span>
-                          <span className="w-2 h-2 rounded-full bg-lemon"></span>
-                        </div>
-                      </div>
-                      <div className="absolute inset-0 top-12 opacity-20 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
-                      {/* Fake Chart Bars */}
-                      <div className="relative z-10 flex-1 flex items-end justify-between gap-2 px-2 pb-2">
-                        {[40, 70, 45, 90, 60, 100, 75].map((height, i) => (
-                          <div key={i} className="w-1/12 bg-glacier/20 rounded-t-sm relative group" style={{ height: '100%' }}>
-                            <div
-                              className="absolute bottom-0 w-full bg-glacier rounded-t-sm transition-all duration-1000"
-                              style={{ height: `${height}%` }}
-                            ></div>
-                            <div
-                              className="absolute bottom-0 w-full bg-lemon opacity-50 rounded-t-sm"
-                              style={{ height: `${height * 0.6}%` }}
-                            ></div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <span className="text-[10px] sm:text-[11px] font-extrabold text-glacier uppercase tracking-[0.15em] mt-1.5">BY VILLZONE SOFTWARE SOLUTIONS</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </ScrollReveal>
 
-      {/* Features Showcase */}
-      <div id="features" className="py-32 bg-white relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-black text-navy mb-6 tracking-tight">Enterprise-Grade Features</h2>
-            <p className="text-lg text-navy/60 font-semibold leading-relaxed">Everything you need to run a complex, distributed manufacturing business smoothly, elegantly designed into a single unified platform.</p>
-          </div>
+          <ScrollReveal direction="up" delay={200}>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-navy tracking-tight mb-8 leading-[1.1] [text-wrap:balance]">
+              The Ultimate ERP for <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-br from-navy via-glacier to-glacier-dark filter drop-shadow-sm">
+                Multi-Branch Factories
+              </span>
+            </h1>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="group p-8 md:p-10 rounded-[2rem] bg-workspace border border-navy/5 hover:border-glacier/30 hover:bg-glacier/5 transition-all duration-500 hover:shadow-2xl hover:shadow-glacier/10 hover:-translate-y-2 relative overflow-hidden"
+          <ScrollReveal direction="up" delay={300}>
+            <p className="text-lg md:text-xl text-navy/70 font-semibold max-w-3xl mx-auto mb-12 leading-relaxed [text-wrap:balance]">
+              Centralize production, orchestrate stock across global branches, and empower your workforce with role-specific command hubs. Built for speed, scale, and total control.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={400}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+              <button
+                onClick={openRegister}
+                className="w-full sm:w-auto px-8 py-4 bg-navy hover:bg-navy-light text-white rounded-full font-bold text-base transition-all shadow-[0_8px_30px_rgb(12,27,72,0.2)] hover:shadow-[0_8px_30px_rgb(12,27,72,0.3)] flex items-center justify-center gap-3 hover:-translate-y-1"
               >
-                {/* Background glow on hover */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-glacier/10 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 z-0"></div>
-
-                <div className="relative z-10">
-                  <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-navy/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 group-hover:shadow-md">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-2xl font-black text-navy mb-4 group-hover:text-glacier-dark transition-colors">{feature.title}</h3>
-                  <p className="text-navy/60 font-semibold leading-relaxed text-base">
-                    {feature.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+                Request Access <ArrowRight className="w-5 h-5" />
+              </button>
+              <button
+                onClick={openLogin}
+                className="w-full sm:w-auto px-8 py-4 bg-white/80 backdrop-blur-md border border-navy/10 hover:border-glacier hover:bg-glacier/5 text-navy rounded-full font-bold text-base transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md"
+              >
+                Sign In to Dashboard
+              </button>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
 
-      {/* Stats/Showcase Banner */}
-      <div id="control" className="py-32 bg-navy relative overflow-hidden z-0">
+      {/* 2. About Project Section */}
+      <div id="about" className="py-32 bg-navy relative overflow-hidden z-0">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"></div>
 
         {/* Dynamic 3D lighting orbs */}
@@ -289,7 +234,7 @@ export default function PortfolioPage() {
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div className="order-2 lg:order-1 relative">
+            <ScrollReveal direction="left" delay={100} className="order-2 lg:order-1 relative">
               <div className="absolute inset-0 bg-glacier/20 blur-[80px] rounded-full"></div>
 
               {/* Floating 3D Cards */}
@@ -338,9 +283,9 @@ export default function PortfolioPage() {
                    </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="order-1 lg:order-2">
+            <ScrollReveal direction="right" delay={200} className="order-1 lg:order-2">
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 tracking-tight leading-[1.1]">
                 Designed for <br/> <span className="text-glacier">Complete Control</span>
               </h2>
@@ -361,32 +306,204 @@ export default function PortfolioPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>
 
-      {/* CTA */}
-      <div className="py-24 bg-workspace text-center">
-        <div className="max-w-3xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-navy mb-6">Ready to Transform Your Manufacturing?</h2>
-          <p className="text-navy/60 font-medium text-lg mb-10">
-            Join the platform built for operational efficiency, transparency, and sustainable growth.
-          </p>
-          <button
-            onClick={openRegister}
-            className="inline-flex items-center justify-center px-10 py-5 bg-navy hover:bg-navy-light text-white rounded-full font-extrabold text-lg transition-all shadow-2xl shadow-navy/30 hover:-translate-y-1 gap-3"
-          >
-            Create Your Account <ArrowRight className="w-5 h-5" />
-          </button>
+      {/* 3. Features Showcase */}
+      <div id="features" className="py-32 bg-white relative z-10">
+        <div className="max-w-7xl mx-auto px-6">
+          <ScrollReveal direction="up" delay={100}>
+            <div className="text-center max-w-3xl mx-auto mb-20">
+              <h2 className="text-4xl md:text-5xl font-black text-navy mb-6 tracking-tight">Enterprise-Grade Features</h2>
+              <p className="text-lg text-navy/60 font-semibold leading-relaxed">Everything you need to run a complex, distributed manufacturing business smoothly, elegantly designed into a single unified platform.</p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <ScrollReveal key={index} direction="up" delay={index * 100}>
+                <div
+                  className="group p-8 md:p-10 rounded-[2rem] bg-workspace border border-navy/5 hover:border-glacier/30 hover:bg-glacier/5 transition-all duration-500 hover:shadow-2xl hover:shadow-glacier/10 hover:-translate-y-2 relative overflow-hidden h-full flex flex-col justify-between"
+                >
+                  {/* Background glow on hover */}
+                  <div className="absolute -inset-4 bg-gradient-to-br from-glacier/10 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 z-0"></div>
+
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-navy/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 group-hover:shadow-md">
+                      {feature.icon}
+                    </div>
+                    <h3 className="text-2xl font-black text-navy mb-4 group-hover:text-glacier-dark transition-colors">{feature.title}</h3>
+                    <p className="text-navy/60 font-semibold leading-relaxed text-sm mb-6">
+                      {feature.description}
+                    </p>
+                  </div>
+
+                  <div className="relative z-10 pt-4 border-t border-navy/5 space-y-2">
+                    {feature.bullets.map((b, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs font-bold text-navy/70">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-glacier shrink-0" />
+                        <span>{b}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 4. QA Hub & Compliance Section */}
+      <div id="qa" className="py-28 bg-workspace border-t border-navy/5 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <ScrollReveal direction="up" delay={100}>
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase tracking-wider mb-4 border border-emerald-200">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                Zero-Defect Quality Control
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black text-navy mb-4 tracking-tight">Quality Assurance & Compliance Hub</h2>
+              <p className="text-navy/60 font-semibold text-base leading-relaxed">Built-in QA gatekeepers to inspect raw materials, track Non-Conformance Reports (NCR), quarantine defective inventory, and enforce compliance before dispatch.</p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                step: '01',
+                title: 'Stage Inspection Checklists',
+                desc: 'Mandatory QA checklists performed during raw material receipt and mid-batch production stage transitions.',
+                tag: 'Pre-Production Gate'
+              },
+              {
+                step: '02',
+                title: 'NCR Defect Tracking',
+                desc: 'Non-Conformance Reports (NCR) tag defect reasons, root causes, severity scores, and responsible team members.',
+                tag: 'Variance Audit'
+              },
+              {
+                step: '03',
+                title: 'Quarantine Isolation',
+                desc: 'Automatic stock reservation and isolation for failed batches, preventing compromised products from reaching dispatch.',
+                tag: 'Stock Isolation'
+              },
+              {
+                step: '04',
+                title: 'Manager Approval Gate',
+                desc: 'Final pass/fail verification by assigned Branch Managers or Super Admin before batch completion confirmation.',
+                tag: 'Sign-Off Authority'
+              }
+            ].map((qa, idx) => (
+              <ScrollReveal key={idx} direction="up" delay={idx * 100}>
+                <div className="bg-white p-8 rounded-3xl border border-navy/5 shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-3xl font-black text-glacier">{qa.step}</span>
+                      <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-navy/5 text-navy border border-navy/10">
+                        {qa.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-black text-navy mb-2">{qa.title}</h3>
+                    <p className="text-xs font-semibold text-navy/60 leading-relaxed">{qa.desc}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 5. Contact & CTA Section */}
+      <div id="contact" className="py-28 bg-navy relative overflow-hidden text-white z-0">
+        {/* Ambient 3D lighting orbs */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-glacier/15 rounded-full blur-[140px] pointer-events-none"></div>
+        <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-lemon/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          {/* Contact Details Grid */}
+          <ScrollReveal direction="up" delay={100}>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">Get in Touch with Us</h2>
+              <p className="text-white/70 font-semibold text-base leading-relaxed">Have questions about deployment, pricing, or custom features? Our technical team is ready to assist.</p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-20">
+            <ScrollReveal direction="up" delay={150}>
+              <a
+                href="https://wa.me/918807585172?text=Hello%20Villzone%20ERP%20Team,%20I%20have%20an%20inquiry%20regarding%20the%20manufacturing%20system."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl text-center flex flex-col items-center hover:bg-white/15 hover:border-emerald-400/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer block"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-[#25D366]/20 border border-[#25D366]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <Phone className="w-6 h-6 text-[#25D366]" />
+                </div>
+                <h4 className="text-xs font-extrabold text-white/50 uppercase tracking-wider mb-1">Direct Support</h4>
+                <p className="text-lg font-black text-white group-hover:text-[#25D366] transition-colors">+91 8807585172</p>
+                <span className="text-xs font-bold text-[#25D366] mt-3 flex items-center gap-1 group-hover:underline">
+                  Chat on WhatsApp &rarr;
+                </span>
+              </a>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={250}>
+              <a
+                href="mailto:support@villzone.com?subject=Inquiry%20regarding%20Villzone%20ERP"
+                className="p-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl text-center flex flex-col items-center hover:bg-white/15 hover:border-lemon/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer block"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-lemon/20 border border-lemon/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <Mail className="w-6 h-6 text-lemon" />
+                </div>
+                <h4 className="text-xs font-extrabold text-white/50 uppercase tracking-wider mb-1">Email Inquiries</h4>
+                <p className="text-lg font-black text-white group-hover:text-lemon transition-colors">support@villzone.com</p>
+                <span className="text-xs font-bold text-lemon mt-3 flex items-center gap-1 group-hover:underline">
+                  Send an Email &rarr;
+                </span>
+              </a>
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={350}>
+              <a
+                href="https://maps.google.com/?q=Villzone+Software+Solutions"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl text-center flex flex-col items-center hover:bg-white/15 hover:border-glacier/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer block"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-glacier/20 border border-glacier/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <MapPin className="w-6 h-6 text-glacier" />
+                </div>
+                <h4 className="text-xs font-extrabold text-white/50 uppercase tracking-wider mb-1">Headquarters</h4>
+                <p className="text-lg font-black text-white group-hover:text-glacier transition-colors">Villzone Software Solutions</p>
+                <span className="text-xs font-bold text-glacier mt-3 flex items-center gap-1 group-hover:underline">
+                  View Location &rarr;
+                </span>
+              </a>
+            </ScrollReveal>
+          </div>
+
+          <div className="max-w-3xl mx-auto text-center pt-8 border-t border-white/10">
+            <ScrollReveal direction="scale" delay={100}>
+              <h3 className="text-3xl font-black text-white mb-4">Ready to Transform Your Manufacturing?</h3>
+              <p className="text-white/70 font-semibold text-base mb-8">
+                Join the platform built for operational efficiency, transparency, and sustainable growth.
+              </p>
+              <button
+                onClick={openRegister}
+                className="inline-flex items-center justify-center px-10 py-4 bg-lemon hover:bg-lemon-hover text-navy rounded-full font-black text-base transition-all shadow-2xl shadow-lemon/20 hover:-translate-y-1 gap-3 border border-lemon/60"
+              >
+                Create Your Account <ArrowRight className="w-5 h-5" />
+              </button>
+            </ScrollReveal>
+          </div>
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-navy/10 py-8 text-center">
-        <p className="text-navy/40 font-bold text-sm">
-          &copy; {new Date().getFullYear()} Villzone ERP. All rights reserved.
-        </p>
+      <footer className="bg-navy-dark border-t border-white/10 py-8 text-center text-white/40 font-bold text-sm">
+        <p>&copy; {new Date().getFullYear()} Villzone ERP. All rights reserved.</p>
       </footer>
     </div>
   );
